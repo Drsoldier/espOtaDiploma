@@ -56,19 +56,15 @@
 % If your first paragraph (i.e. with the \dropcap) contains a list environment (quote, quotation, theorem, definition, enumerate, itemize...), the line after the list may have some extra indentation. If this is the case, add \parshape=0 to the end of the list environment.
 \dropcap{D}iplomsko delo primerja implementaciji brezžičnih tehnologij Wi-Fi in BLE za nadgrajevanje vgrajene programske kode preko brezžičnih omrežji (Firmware Over-The-Air) za mikrokrmilnika ESP32-S3 in NRF5340-DK. Nadgrajevanje vgrajene programske kode ima veliko različnih pristopov, ter posledično veliko različnih rešitev. Manjše število mikrokrmilnikov in večja potreba po nizki porabi energije je bolj primerna za uporabo BLE pri nadgrajevanju kode. Če večja poraba energije ni pomembna za naše odločitve, ali da imamo veliko več mikrokrmilnikov, je bolje izbrati Wi-Fi.  
 
-Za mikrokrmilnike z dostopom do interneta in drugih brezžičnih tehnologij, poznano kot IoT (Internet-of-Things) poznamo že od leta 2001 dalje \cite{embeddedEverywhere}. Vendar z tako ravzpitimi in hitrim razvojom IoT naprav se znajdejo velike težave v kodi +\cite{secureFOTAForIoT}, ki so včasih zelo kritične in potrebujejo drugačno kodo. Pred razvojem brezžičnih tehnologij, bi podjetja potrebovala vsak mikrokrmilnik predelati nazaj, medtem ko OTA omogoča brezžično modificiranje že obstoječe kode. 
+Za mikrokrmilnike z dostopom do interneta in drugih brezžičnih tehnologij, poznano kot IoT (Internet-of-Things) poznamo že od leta 2001 dalje~\cite{embeddedEverywhere}. Vendar z tako ravzpitimi in hitrim razvojom IoT naprav se znajdejo velike težave v kodi~\cite{secureFOTAForIoT}, katero je potrebno zamnejati. Pred razvojem brezžičnih tehnologij, bi podjetja potrebovala vsak mikrokrmilnik predelati nazaj, medtem ko OTA omogoča brezžično modificiranje že obstoječe kode. 
 
-Za pravilno programiranje mikrokrmilnikov potrebujemo komplet za razvijanje programske opreme (SDK), saj je vsak procesor narejen drugače. V tem delu se bomo omejli na mikrokrmilnike ESP32-S3 proizvajalca Espressif in NRF5340 proizvajalca Nordic Semiconductor ter njune SDK:  Espressif-IDF\cite{espressifMain} in nRF Connect SDK\cite{nordicSemiSDK}. 
+Za pravilno programiranje mikrokrmilnikov potrebujemo komplet za razvijanje programske opreme (SDK), saj je vsak procesor narejen drugače. V tem delu se bomo omejli na mikrokrmilnike ESP32-S3 proizvajalca Espressif in NRF5340 proizvajalca Nordic Semiconductor ter njune SDK: Espressif-IDF~\cite{espressifMain} in nRF Connect SDK~\cite{nordicSemiSDK}. 
 
-\section{Metode}
-
-\section{Rezultati}
-
-
-\section{Sklep}
+\section{Pregled področja in sorodnih del}
+Metode OTA so zelo ravzpite, saj brezžične tehnologije omogočajo lahkotno menjavo kode.
 
 % The acknowledgemenst content (not mandatory).
-\acknow{Raziskavo je omogočila Javna agencija za raziskovalno dejavnost Republike Slovenije (ARRS) v okviru programa P2-0359, Vseprisotno računalništvo.}
+\acknow{}
 
 % Bibliography
 \bibliography{{bib/bibliography}}
