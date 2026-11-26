@@ -61,7 +61,7 @@ Za mikrokrmilnike z dostopom do interneta in drugih brezžičnih tehnologij, poz
 Za pravilno programiranje mikrokrmilnikov potrebujemo komplet za razvijanje programske opreme (SDK), saj je vsak procesor narejen drugače. V tem delu se bomo omejli na mikrokrmilnike ESP32-S3 proizvajalca Espressif in NRF5340 proizvajalca Nordic Semiconductor ter njune SDK: Espressif-IDF~\cite{espressifMain} in nRF Connect SDK~\cite{nordicSemiSDK}. 
 
 \section{Pregled področja in sorodnih del}
-Metode OTA so zelo ravzpite, saj brezžične tehnologije omogočajo lahkotno menjavo kode.
+Metode OTA so zelo ravzpite, saj brezžične tehnologije omogočajo lahkotno menjavo kode v IoT napravah. Dosedanja dela avtorjev Bauwens~\cite{OTAInIoToverview}, Saad {El Jaouhari}~\cite{secureFOTAForIoT} se osredotočijo na varno implementacijo OTA. Ta varnost je ključna za nadaljno pravilno delovanje naprav, saj če pride do napake pri prenosu nove kode, se bi to zaznalo prepozno. Delo avtorjev Formanek, Lukas in preostalih~\cite{formanek2025advanced} se je osredotočilo na različne implementacije OTA na platofrmo ESP32. Eden izmed implementacij je tudi preko Wi-Fi, kjer se naše metode razlikujejo. Namreč naša implementacija temelji na tem, da je pri ESP32 centralna točka Wi-Fi omrežja, v njihovi pa se ESP32 obnaša kot običajni odjemalec na omrežju. Ta razlika je pomembna, saj ko mi zamenjamo kodo na ESP32, potrebujemo ponovno pognati ESP32 in posledično tudi omrežje. 
 
 % The acknowledgemenst content (not mandatory).
 \acknow{}
