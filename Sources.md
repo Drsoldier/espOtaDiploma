@@ -26,3 +26,10 @@ https://git.fri.uni-lj.si/UL-FRI/thesis-paper
 Advanced System for Remote Updates on ESP32-Based Devices Using Over-the-Air Update Technology
 https://www.mdpi.com/2073-431X/14/12/531
 
+
+
+OTA firmware updates on ESP32 based microcontrolers
+https://ieeexplore.ieee.org/abstract/document/10900824
+
+Advanced System for Remote Updates on ESP32-Based Devices Using Over-the-Air Update Technology
+https://www.mdpi.com/2073-431X/14/12/531
