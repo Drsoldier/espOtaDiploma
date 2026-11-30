@@ -18,8 +18,8 @@
 % use the following file to define/include additional elements
 \input{user_defs.tex}
 
-\title[slovene]{Primerjava implementacij oddaljenega nadgrajevanja procesorjev ESP32-S3 in NRF5340}
-\title[english]{OTA implementation comparison between ESP32-S3 and NRF5340}
+\title[slovene]{Primerjava implementacij oddaljenega nadgrajevanja procesorjev ESP32-S3 in nRF5340}
+\title[english]{OTA implementation comparison between ESP32-S3 and nRF5340}
 
 \author{Arne Salobir}
 % Please give the surname of the lead author for the running footer
@@ -54,17 +54,24 @@
 \maketitle
 
 % If your first paragraph (i.e. with the \dropcap) contains a list environment (quote, quotation, theorem, definition, enumerate, itemize...), the line after the list may have some extra indentation. If this is the case, add \parshape=0 to the end of the list environment.
-\dropcap{D}iplomsko delo primerja implementaciji brezžičnih tehnologij Wi-Fi in BLE za nadgrajevanje vgrajene programske kode preko brezžičnih omrežji (Firmware Over-The-Air) za mikrokrmilnika ESP32-S3 in NRF5340-DK. Nadgrajevanje vgrajene programske kode ima veliko različnih pristopov, ter posledično veliko različnih rešitev. Manjše število mikrokrmilnikov in večja potreba po nizki porabi energije je bolj primerna za uporabo BLE pri nadgrajevanju kode. Če večja poraba energije ni pomembna za naše odločitve, ali da imamo veliko več mikrokrmilnikov, je bolje izbrati Wi-Fi.  
+\dropcap{D}iplomsko delo primerja implementaciji brezžičnih tehnologij Wi-Fi in BLE za nadgrajevanje vgrajene programske kode preko brezžičnih omrežji (Firmware Over-The-Air) za mikrokrmilnika ESP32-S3 in nRF5340-DK\@. Nadgrajevanje vgrajene programske kode ima veliko različnih pristopov, ter posledično veliko različnih rešitev. Manjše število mikrokrmilnikov in večja potreba po nizki porabi energije je bolj primerna za uporabo BLE pri nadgrajevanju kode. Če večja poraba energije ni pomembna za naše odločitve, ali da imamo veliko več mikrokrmilnikov, je bolje izbrati Wi-Fi.  
 
-Za mikrokrmilnike z dostopom do interneta in drugih brezžičnih tehnologij, poznano kot IoT (Internet-of-Things) poznamo že od leta 2001 dalje~\cite{embeddedEverywhere}. Vendar z tako ravzpitimi in hitrim razvojom IoT naprav se znajdejo velike težave v kodi~\cite{secureFOTAForIoT}, katero je potrebno zamnejati. Pred razvojem brezžičnih tehnologij, bi podjetja potrebovala vsak mikrokrmilnik predelati nazaj, medtem ko OTA omogoča brezžično modificiranje že obstoječe kode. 
+Za mikrokrmilnike z dostopom do interneta in drugih brezžičnih tehnologij, poznano kot IoT (Internet-of-Things) poznamo že od leta 2001 dalje~\cite{embeddedEverywhere}. Vendar z tako ravzpitimi in hitrim razvojom IoT naprav se velike težave v kodi~\cite{secureFOTAForIoT}, katere je potrebno čim hitreje odpraviti. Pred razvojem brezžičnih tehnologij, bi podjetja potrebovala vsak mikrokrmilnik predelati nazaj, medtem ko OTA omogoča brezžično modificiranje že obstoječe kode. 
 
-Za pravilno programiranje mikrokrmilnikov potrebujemo komplet za razvijanje programske opreme (SDK), saj je vsak procesor narejen drugače. V tem delu se bomo omejli na mikrokrmilnike ESP32-S3 proizvajalca Espressif in NRF5340 proizvajalca Nordic Semiconductor ter njune SDK: Espressif-IDF~\cite{espressifMain} in nRF Connect SDK~\cite{nordicSemiSDK}. 
+Za pravilno programiranje mikrokrmilnikov potrebujemo komplet za razvijanje programske opreme (SDK), saj je vsak procesor narejen drugače. V tem delu se bomo omejli na mikrokrmilnike ESP32-S3 proizvajalca Espressif in nRF5340 proizvajalca Nordic Semiconductor ter njune SDK\@: Espressif-IDF~\cite{espressifMain} in nRF Connect SDK\@~\cite{nordicSemiSDK}. 
 
 \section{Pregled področja in sorodnih del}
-Metode OTA so zelo ravzpite, saj brezžične tehnologije omogočajo lahkotno menjavo kode v IoT napravah. Dosedanja dela avtorjev Bauwens~\cite{OTAInIoToverview}, Saad {El Jaouhari}~\cite{secureFOTAForIoT} se osredotočijo na varno implementacijo OTA. Ta varnost je ključna za nadaljno pravilno delovanje naprav, saj če pride do napake pri prenosu nove kode, se bi to zaznalo prepozno. Delo avtorjev Formanek, Lukas in preostalih~\cite{formanek2025advanced} se je osredotočilo na različne implementacije OTA na platofrmo ESP32. Ena izmed opisanih implementacij je preko Wi-Fi, kjer se naše metode razlikujejo. Namreč naša implementacija temelji na tem, da je pri ESP32 centralna točka Wi-Fi omrežja, v njihovi pa se ESP32 obnaša kot običajni odjemalec na omrežju. Ta razlika je pomembna, saj ko mi zamenjamo kodo na ESP32, potrebujemo ponovno pognati ESP32 in posledično tudi omrežje. 
+Metode OTA imajo veliko različnih načinov implementacij. Delo avtorjev Júlia Berriel de Sousa, in sod.~\cite{OTAinTheWild} se osredotoči na varno implementacijo OTA, kot jo je predlagal \href{https://www.ietf.org/}{Internet Engineering Task Force} (IETF) s predlogom RFC 9019, ki predlaga uporabo manifesta za podatke o posodobitvi ter avtorizacijo in avtentikaciji le-te. Naše implementacije ne uporabljajo manifestov ampak samo pričakuje kodo, ki jo potrdi če ni bilo napake pri prenosu. Saad El Jaouhari in Eric Bouvet~\cite{secureFOTAForIoT} dobro predstavita vse možne načine, ki lahko povzročijo težave pri posodabljanju mikrokrmilnikov. 
+
+\subsection{Pregled implementacij OTA za ESP32}
+Mikrokrmilniki ESP32 od proizvajalca Espressif so postali popularni med amaterji, saj so cenovno ugodni, varčni z energij in vgrajeno podporo brezžičnih tehnologij kot so Wi-Fi in Bluetooth. Delo avtorjev Formanek, Lukas in preostalih~\cite{formanek2025advanced} se je osredotočilo na različne implementacije OTA na platofrmo ESP32-S3. Ena izmed opisanih implementacij je preko Wi-Fi, kjer se naše metode razlikujejo. Namreč naša implementacija temelji na tem, da je pri naši implementaciji ESP32-S3 centralna točka Wi-Fi omrežja, v njihovi pa se ESP32 obnaša kot običajni odjemalec na omrežju. Ta razlika je pomembna, saj ko mi zamenjamo kodo na našem ESP32-S3, potrebujemo ponovno pognati ESP32-S3 in posledično tudi omrežje. 
+
+\subsection{Pregled implementacij OTA za nRF5340}
+Mikrokrmilnik nRF5340 od proizvajalca Nocrid Semiconductor, ki se uporablja za zbiranje podatkov s senzorjev preko Bluetootha. Delo Singh in sod.~\cite{nrf5340InUse} se osredotoči na samo zbiranje podatkov s senzorjev kot pa samo implementacijo OTA preko BLE\@. Njihova implementacija se razlikuje v uporabi queueing telemetry transport (MQTT) protokola za dostavo posodobitve, v naši implementaciji pa smo uporabili BLE in pošiljali celotno programsko kodo. 
+
 
 \section{Teoretične osnove OTA}
-Pri OTA je pomembno, kako razdelimo pomnilniku imenovan flash, v kateremu se nahaja programska koda.
+Pri OTA je pomembno, kako razdelimo pomnilniku imenovan flash, v kateremu se nahaja programska koda. 
 
 
 % The acknowledgemenst content (not mandatory).
