@@ -71,7 +71,27 @@ Mikrokrmilnik nRF5340 od proizvajalca Nocrid Semiconductor, ki se uporablja za z
 
 
 \section{Teoretične osnove OTA}
-Mikrokrmilniki imajo omejeno velikost trajnega pomnilnika (flash), ki lahko shranjuje podatke tudi ko nima napajanja. V flashu se tudi nahaja koda, katero nalagalnik (bootloader) naloži ob ponovnem zagonu. To funkcionalnost lahko uporabimo, da lahko v flash naložimo dva programa, katerega izbere bootloader. 
+Mikrokrmilniki imajo omejeno velikost trajnega pomnilnika (flash), ki lahko shranjuje podatke tudi ko nima napajanja. V njem se nahaja koda, katero nalagalnik (bootloader) naloži ob ponovnem zagonu. Programi so dovolj majhni, da jih lahko več naložimo v trajni pomnilnik. Kateri program se naloži v delovni pomnilnik (RAM), lahko določi nalagalnik. 
+
+\begin{tikzpicture}[
+    block/.style={draw, thick, minimum width=3.5cm, align=center, font=\small},
+    addr/.style={font=\footnotesize\ttfamily, anchor=east}
+]
+    % Memory Blocks (Top to Bottom)
+    \node[block, fill=gray!20, minimum height=1cm] (boot) {Bootloader\\(32 KB)};
+    \node[block, fill=blue!10, minimum height=2.2cm, below=0pt of boot] (img0) {Image 0 (Primary)\\(480 KB)};
+    \node[block, fill=green!10, minimum height=2.2cm, below=0pt of img0] (img1) {Image 1 (Secondary)\\(480 KB)};
+    \node[block, fill=yellow!15, minimum height=0.8cm, below=0pt of img1] (scratch) {Scratch / NVS (32 KB)};
+
+    % Memory Addresses
+    \node[addr] at (boot.north west) {0x00000};
+    \node[addr] at (img0.north west) {0x08000};
+    \node[addr] at (img1.north west) {0x80000};
+    \node[addr] at (scratch.north west) {0xF8000};
+    \node[addr] at (scratch.south west) {0xFFFFF};
+\end{tikzpicture}
+
+
 
 
 % The acknowledgemenst content (not mandatory).
