@@ -44,7 +44,7 @@
 % Provide a link (or links) to the repository where your data and code is published. If no code was produced, comment out this section.
 \repository{\href{https://github.com/Drsoldier/espOtaDiploma}}
 
-\sloabstract{Mikrokrmilniki so danes prisotni v številnih napravah, od pametnih luči in avtomobilskih sistemov do industrijskih aplikacij. Vendar programsko opremo potrebujemo včasih tudi spremeniti. V tem primeru lahko vsak mikrokrmilnik posamezno nadgradimo ali pa uporabimo brezžične tehnologije za nadgrajevanje programske opreme s postopkom OTA (Over-The-Air). Namen diplomskega dela je primerjava implementacij brezžičnih tehnologij Wi-Fi in Bluetooth Low Energy (BLE) za nadgrajevanje programske opreme in katera tehnologija je učinkovitejša za implementacijo in uporabo. Za primerjavo implementacij smo izbrali platformo ESP32-S3 za Wi-Fi in nRF5340-DK za BLE. Pri tem smo za programiranje ESP32-S3 uporabljali orodje Espressif-IDF, katerega je razvil Espressif. Za programiranje mikrokrmilnika nRF5340-DK smo uporabili nRF Connect SDK, katerega je razvil Nordic Semiconductor. Na podlagi implementacij smo primerjali katero brezžično tehnologijo je lažje implementirati ter tudi napisali skripte, katere se uporabljajo za testiranje le-teh.}
+\sloabstract{Mikrokrmilniki so danes prisotni v številnih napravah, od pametnih luči in avtomobilskih sistemov do industrijskih aplikacij. Vendar programsko opremo potrebujemo včasih tudi spremeniti. V tem primeru lahko vsak mikrokrmilnik posamezno nadgradimo ali pa uporabimo brezžične tehnologije za nadgrajevanje programske opreme s postopkom OTA (Over-The-Air). Namen diplomskega dela je primerjava implementacij brezžičnih tehnologij Wi-Fi in Bluetooth Low Energy (BLE) za nadgrajevanje programske opreme in katera tehnologija je učinkovitejša za implementacijo in uporabo. Za primerjavo implementacij smo izbrali platformo ESP32-S3 za Wi-Fi in nRF5340-DK za BLE\@. Pri tem smo za programiranje ESP32-S3 uporabljali orodje Espressif-IDF, katerega je razvil Espressif. Za programiranje mikrokrmilnika nRF5340-DK smo uporabili nRF Connect SDK, katerega je razvil Nordic Semiconductor. Na podlagi implementacij smo primerjali katero brezžično tehnologijo je lažje implementirati ter tudi napisali skripte, katere se uporabljajo za testiranje le-teh.}
 
 \engabstract{TODO}
 
@@ -71,7 +71,21 @@ Mikrokrmilnik nRF5340 od proizvajalca Nordic Semiconductor, ki se uporablja za z
 V delu je uporabljen BLE na mikrokrmilniku nRF5340, kot vmesnik za OTA\@. BLE je namenjen napravam z omejeno energijo, kot je večina IoT naprav~\cite{evolutionOfBLE, nordicBLEBasicsIntroduction}. Specifikacija Bluetooth 4.0, v kateri je bil prvič opisan BLE, specificira tudi generični dostopni profil (GAP), atributni protokol (ATT), in generični atributni profil (GATT)~\cite{nordicBLEBasicsIntroduction}. GAP je namenjen prepoznavanju drugih BLE naprav in specificiranje v kakšnem načinu prejemajo in pošiljajo podatke~\cite{nordicBLEGAPSummary}. ATT je namenjen prejemanju in oddajanju podatkov~\cite{nordicATTBLEBasics}, GATT pa je namenjen rzvrščanju atributov v profile, storitve in značilnosti~\cite{nordicATTBLEBasics}. ATT dela po principu strežnik-odjemalec~\cite{nordicATTBLEBasics}, kjer strežnik izpostavi svoje podatke, katere lahko odjemalec doseže s specifičnimi GATT operacijami. 
 
 \subsection{Teoretične osnove HTTP}
-Za OTA mikrokrmilnika ESP32-S3 smo v delu uporabili protokol HTTP\@. HTTP je namenjen omogočanju povezovanje različnih sistemov z enakim standardom prenosa podatkov~\cite{HTTPDefinition}. HTTP je neodvisen od načina prenosa podatkov, saj je namenjen delovanju na aplikacijski plasti. 
+Za OTA mikrokrmilnika ESP32-S3 smo v delu uporabili protokol HTTP\@. HTTP je namenjen omogočanju povezovanje različnih sistemov z enakim standardom prenosa podatkov~\cite{HTTPDefinition}. HTTP je neodvisen od načina prenosa podatkov, saj je namenjen delovanju na aplikacijski plasti. HTTP deluje po principu zahteva-odgovor, pri čemer odjemalec pošlje zahtevo strežniku, ta pa nanjo odgovori z ustreznimi podatki ali statusno kodo. HTTP zahteva je zgrajena iz glave in sporočila. V glavi specificiramo metodo, katero želimo izvesti na HTTP strežniku. Napogostejše metode so GET, PUT, DELETE, POST, in UPDATE\@. Definicija HTTP protokla ne poda omejitve velikosti sporočila, zato lahko v sporočilo podamo kar kodo za OTA\@.
+
+\subsection{Teoretične osnove OTA in nalagalnika}
+OTA je glavna tema tega diplomskega dela. OTA je način, kjer lahko naložimo in posodobimo programsko kodo na napravah preko brezžičnih tehnologij. 
+
+\section{Opis OTA na ESP32-S3 in nRF5340-DK}
+
+\section{Implementacija OTA na ESP32-S3}
+
+\subsection{Implementacija OTA na nRF5340-DK}
+
+\section{Primerjava implementacij}
+
+\section{Zaključek}
+
 
 % The acknowledgemenst content (not mandatory).
 \acknow{}
