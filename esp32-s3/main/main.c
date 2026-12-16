@@ -35,7 +35,7 @@ esp_err_t getNewOTAImage(httpd_req_t *req){
                 esp_ota_abort(otaHandle);
                 return ESP_FAIL;
             }
-            imageSize=imageSize - 1024;
+            imageSize=imageSize - received;
         }
         if(esp_ota_end(otaHandle) != ESP_OK){
             httpd_resp_send_500(req);

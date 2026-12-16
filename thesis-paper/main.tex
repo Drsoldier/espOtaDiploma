@@ -17,7 +17,7 @@
 \documentclass[9pt]{style/friteza}
 % use the following file to define/include additional elements
 \input{user_defs.tex}
-
+\usepackage{minted}
 \title[slovene]{Primerjava implementacij oddaljenega nadgrajevanja procesorjev ESP32-S3 in nRF5340}
 \title[english]{OTA implementation comparison between ESP32-S3 and nRF5340}
 
@@ -78,7 +78,25 @@ OTA je glavna tema tega diplomskega dela. OTA je način, kjer lahko naložimo in
 
 %Trajni pomnilnik se razdeli na več različnih delov. Mikrokrmilnik ESP32-S3 s svojim privzetim načinom ustvari 6 particij, kateri zadnji dve sta določeni za shranjevanje programov, katere dobimo preko HTTP\@.
 
+\section{Arhitektura OTA na ESP32-S3 in nRF5340-DK}
+Princip OTA zahteva, da ima aplikacija v sebi vgrajen način posodobitve. Za načine OTA sem se odločil glede na zmožnosti samih mikrokrmilnikov. ESP32-S3 ima zraven svoje procesne enote vgrajeno anteno, ki podpira Wi-Fi. To je drugače od nRF5340-DK, ki tega nima, ampak ima vgrajeno podporo Bluetootha. Saj to diplomsko delo primerja težavnost implementacij OTA preko njunih SDK, smo za ESP32-S3 uporabili FreeRTOS in za nRF5340-DK Zephyr. FreeRTOS in Zephyr sta zelo lahka operacijska sistema, ki nam nudita možnost razvrščanja opravil, kot so HTTP ali Bluetooth GATT strežnik. 
+
 \section{Implementacija OTA na ESP32-S3}
+Za mikrokrmilnik smo uporabili orodje Espressif-IDF\@. To orodje smo izbrali, saj je bil namenjen delovanju z mikrokrmilnikimi družine ESP32\@. To orodje ima vgrajen način uporabe že pripravljenih komponent, da se zmanjša količino kode, ki je vključena v prevajanje C kode. Te komponente se navedejo v datoteko CMakeList. Uporabili smo komponente, ki nam omogočajo upravljanje z trajnostnim pomnilnikom, z ustvarjanjem HTTP strežnika, omogočanja nadgradnji aplikacij, upravljanje z nalagalnikom, in omogočanju Wi-Fi\@. 
+
+%%%
+\begin{enumerate}
+    \item Inicializiramo trajnostni pomnilnik z \mintinline{C}{nvs_flash_init()}. Če nimamo prostora, ga mikrokrmilnik zbriše in ga še enkrat inicializira. 
+    \item Inicializiramo Wi-Fi z našo konfiguracijo, ter ga nastavimo kot dostopna točka omrežja.
+    \item Ustvarimo opravilo, ki je zadolženo za inicializiranje HTTP strežnika. Ta kliče funkcijo \mintinline{C}{start_webserver()}, ter začne neskončno zanko.  
+    \item Funkcija \mintinline{C}{start_webserver()} ustvari HTTP strežnik s privzetimi nastavitami, podani preko Espressif-IDF\@. Spremeni vrata strežnika na 8070, ter ustvari dve različni končni točki, /health in /update ter poda ročaja funkciji, katere se bosta prožili ob klicu. 
+    \item Zaženemo HTTP strežnik in registriramo funkciji.
+    \item Ob klicu na končno točko /health, vrnemo preprost odgovor, da naznanimo odjemalcu, da je mikrokrmilnik v delujočem stanju.
+    \item Ob klicu na končno točko /update, pričakujemo da odjemalec poda v HTTP telo binarno kodo, katero želi naložiti na mikrokrmilnik. Specificiramo katero particijo želimo uporabiti s funckijo \\\mintinline{C}{esp_ota_get_next_update_partition(const esp_partition_t *start_from)},\\ kateri podamo particijo, s katero začne. To je uporabno v primeru, če želimo obdržati particijo s kodo, za katero vemo da deluje pravilno. Če ne podamo nobene particije z ključno besedno NULL, uporabi particijo naslednje aplikacije. Pridobimo velikostjo aplikacije, ter je primerjamo z 1 MB, saj je to naša velikost particij. Če je bila poslana aplikacija prevelika, vrnemo odjemalcu HTTP napako 413, drugače pa začnemo z glavno zanko OTA\@. V spremenljivko received se zapiše, koliko bytov smo uspeli prebrati s sporočila, ki so se shranili v tabelo imenovano buf. Po uspešnem branju, se podatki zapišejo v trajnostni pomnilnik. Če pri zapisovanju pride do kakršne koli napake, se shranjevanje nove aplikacije prekliče in to sporoči odjemalcu. V drugačnem primeru se velikost aplikacije zmanjša za število prebranih bytov. Ko se prebere celotna koda nove aplikacije, se s funckijo \mintinline{C}{esp_ota_end(otaHandle)} preveri. Če se koda ne uspe overiti, se celotni proces zavrže, ter vrne odjemalcu HTTP napako 500. Po uspešni overitvi aplikacije, pošljemo odgovor odjemalcu, nastavimo to aplikacijo kot zagonsko particijo, in ponovno zaženemo mikrokrmilnik.
+\end{enumerate}
+%%%
+
+
 
 \subsection{Implementacija OTA na nRF5340-DK}
 
